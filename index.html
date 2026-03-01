@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusWave | trending telecom</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f5f9fe;
+            color: #13294e;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* custom scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0edff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0047ab;
+            border-radius: 20px;
+        }
+
+        /* animated gradient orb */
+        .orb {
+            position: fixed;
+            top: -150px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle at 30% 30%, rgba(0,183,255,0.3), rgba(0,71,171,0.1));
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -2;
+            animation: floatOrb 16s infinite alternate ease-in-out;
+        }
+
+        .orb2 {
+            position: fixed;
+            bottom: -100px;
+            left: -50px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle at 70% 70%, rgba(255,126,0,0.2), rgba( 255, 0, 200,0.05));
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -2;
+            animation: floatOrb2 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-100px, 60px) scale(1.2); }
+        }
+        @keyframes floatOrb2 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(120px, -80px) scale(1.3); }
+        }
+
+        /* navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            backdrop-filter: blur(12px);
+            background: rgba(255,255,255,0.4);
+            box-shadow: 0 8px 20px rgba(0,40,100,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            border-bottom: 1px solid rgba(0,71,171,0.2);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0037a0, #00a3ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo i {
+            color: #0047ab;
+            margin-right: 6px;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #0047ab;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #13294e;
+            font-size: 1.1rem;
+            position: relative;
+            transition: 0.2s;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #0047ab, #00c3ff);
+            transition: 0.3s;
+            border-radius: 10px;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: #0047ab;
+        }
+
+        .btn {
+            background: #0047ab;
+            color: white;
+            padding: 10px 26px;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 10px 20px -8px #0047ab80;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .btn:hover {
+            background: #002f7a;
+            transform: scale(1.05);
+            box-shadow: 0 15px 25px -5px #0047ab;
+        }
+
+        /* hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 3rem 5%;
+            gap: 30px;
+        }
+
+        .hero-text {
+            flex: 1 1 400px;
+            animation: slideUp 1s ease;
+        }
+        .hero-text .badge {
+            background: rgba(0,71,171,0.15);
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #0047ab;
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            background: linear-gradient(145deg, #0a2647, #00296b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        .hero-text h1 i {
+            color: #0047ab;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #ff7b00;
+        }
+        .hero-text p {
+            font-size: 1.3rem;
+            color: #2f4858;
+            max-width: 550px;
+            margin-bottom: 30px;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .cta-buttons .btn-outline {
+            background: transparent;
+            border: 2px solid #0047ab;
+            color: #0047ab;
+            box-shadow: none;
+        }
+        .cta-buttons .btn-outline:hover {
+            background: #0047ab;
+            color: white;
+        }
+
+        .hero-visual {
+            flex: 1 1 400px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            animation: floatIn 1.4s ease;
+        }
+        .circle-glow {
+            width: 380px;
+            height: 380px;
+            background: linear-gradient(145deg, #b0d4ff, #ffffff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 40px 60px -10px #0047ab40;
+            position: relative;
+        }
+        .circle-glow i {
+            font-size: 10rem;
+            color: #0047ab;
+            filter: drop-shadow(0 10px 10px #0047ab60);
+            animation: pulseSignal 2.4s infinite;
+        }
+        @keyframes pulseSignal {
+            0% { transform: scale(1); opacity: 1; text-shadow: 0 0 0 #00a3ff; }
+            50% { transform: scale(1.1); opacity: 0.9; text-shadow: 0 0 20px #00c3ff; }
+            100% { transform: scale(1); opacity: 1; text-shadow: 0 0 0 #00a3ff; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* featured / services */
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin: 60px 0 20px;
+        }
+        .section-title span {
+            background: linear-gradient(135deg, #0047ab, #00aeff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px 5% 60px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.6);
+            border-radius: 40px;
+            padding: 2.2rem 1.8rem;
+            width: 280px;
+            box-shadow: 0 30px 40px -20px rgba(0,40,80,0.2);
+            transition: transform 0.3s, box-shadow 0.4s;
+            animation: cardAppear 1s ease backwards;
+            animation-delay: calc(0.1s * var(--i));
+        }
+        .card:hover {
+            transform: translateY(-18px) scale(1.02);
+            box-shadow: 0 40px 50px -15px #0047ab80;
+            border-color: #fff;
+        }
+        .card i {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #0047ab, #0070e0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+        .card p {
+            color: #2d3e5f;
+            line-height: 1.5;
+        }
+
+        @keyframes cardAppear {
+            0% { opacity: 0; transform: translateY(50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* speed meter / trending banner */
+        .trending-banner {
+            background: linear-gradient(120deg, #0b1e3b, #002766);
+            margin: 40px 5%;
+            border-radius: 70px;
+            padding: 50px 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-around;
+            color: white;
+            box-shadow: 0 35px 45px -15px #001b44;
+            transform: rotate(0deg);
+            transition: 0.4s;
+        }
+        .trending-banner:hover {
+            transform: scale(1.01) rotate(0.2deg);
+            box-shadow: 0 40px 60px -10px #001e4f;
+        }
+        .meter-text h2 {
+            font-size: 2.6rem;
+            font-weight: 600;
+        }
+        .meter-text h2 i {
+            color: #ffc107;
+            margin-right: 10px;
+        }
+        .meter-bar {
+            width: 300px;
+            height: 24px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 60px;
+            margin: 25px 0;
+            overflow: hidden;
+        }
+        .meter-fill {
+            width: 94%;
+            height: 100%;
+            background: linear-gradient(90deg, #f6ff00, #00ffb3);
+            border-radius: 60px;
+            animation: loadMeter 2.2s infinite alternate ease-in-out;
+            box-shadow: 0 0 20px #00ffb3;
+        }
+        @keyframes loadMeter {
+            0% { width: 84%; opacity: 0.9; }
+            100% { width: 98%; opacity: 1; }
+        }
+        .trending-banner .btn-large {
+            background: white;
+            color: #002766;
+            font-size: 1.4rem;
+            padding: 15px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            border: none;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .trending-banner .btn-large:hover {
+            background: #d4e4ff;
+            transform: scale(1.05) translateY(-4px);
+        }
+
+        /* plans */
+        .plans {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            padding: 40px 5%;
+        }
+        .plan-card {
+            background: white;
+            border-radius: 40px;
+            padding: 2rem 2rem 2.5rem;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 25px 35px -10px rgba(0,71,171,0.2);
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .plan-card.popular {
+            border-color: #0047ab;
+            background: #f2f9ff;
+            transform: scale(1.05);
+        }
+        .plan-card .tag {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: #0047ab;
+            color: white;
+            padding: 8px 40px;
+            transform: rotate(45deg);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        .plan-card h4 {
+            font-size: 2rem;
+            margin: 20px 0 10px;
+        }
+        .plan-card .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #003ea6;
+        }
+        .plan-card ul {
+            list-style: none;
+            margin: 25px 0;
+            text-align: left;
+            padding: 0 10px;
+        }
+        .plan-card ul li {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .plan-card ul i {
+            color: #00b09b;
+        }
+        .plan-card .btn-plan {
+            background: #e2edff;
+            border: none;
+            padding: 14px 0;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #0047ab;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .plan-card .btn-plan:hover {
+            background: #0047ab;
+            color: white;
+        }
+
+        /* stats / counter */
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(6px);
+            margin: 60px 5%;
+            border-radius: 80px;
+            padding: 40px 20px;
+            border: 1px solid rgba(255,255,255,0.9);
+        }
+        .stat-item {
+            text-align: center;
+            min-width: 150px;
+        }
+        .stat-item i {
+            font-size: 2.5rem;
+            color: #0047ab;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+        .stat-label {
+            color: #1a2e4f;
+            font-weight: 500;
+        }
+
+        /* footer */
+        footer {
+            background: #071126;
+            color: #c3d9ff;
+            padding: 60px 5% 20px;
+            border-radius: 50px 50px 0 0;
+            margin-top: 80px;
+        }
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .footer-col {
+            flex: 1 1 200px;
+        }
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+        .footer-col p, .footer-col a {
+            color: #b0c9ff;
+            display: block;
+            margin-bottom: 14px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .footer-col a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .social-icons i {
+            font-size: 1.8rem;
+            color: #b0c9ff;
+            transition: 0.2s;
+        }
+        .social-icons i:hover {
+            color: white;
+            transform: scale(1.2);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #224488;
+            margin-top: 40px;
+            padding-top: 25px;
+            text-align: center;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+        .footer-bottom span {
+            color: #ffd966;
+            font-weight: 600;
+            background: rgba(255,255,255,0.1);
+            padding: 4px 18px;
+            border-radius: 60px;
+        }
+
+        /* responsive */
+        @media (max-width: 800px) {
+            .navbar { flex-direction: column; gap: 15px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+            .hero-text h1 { font-size: 2.7rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="orb"></div>
+    <div class="orb2"></div>
+
+    <!-- navigation -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-broadcast-tower"></i> NEXUSWAVE</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Plans</a>
+            <a href="#">Coverage</a>
+            <a href="#">Devices</a>
+            <a href="#">Support</a>
+        </div>
+        <button class="btn"><i class="fas fa-headset"></i> 24/7 care</button>
+    </nav>
+
+    <!-- hero section -->
+    <section class="hero">
+        <div class="hero-text">
+            <span class="badge"><i class="fas fa-bolt"></i> TRENDING 2025 · 5.5G ready</span>
+            <h1>Connect faster <br> with <i class="fas fa-satellite-dish"></i> edge intelligence</h1>
+            <p>India’s most advanced telecom — lightning low latency, AI‑optimized streaming & global coverage.</p>
+            <div class="cta-buttons">
+                <button class="btn">Get started <i class="fas fa-arrow-right"></i></button>
+                <button class="btn btn-outline"><i class="fas fa-play"></i> network map</button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="circle-glow">
+                <i class="fas fa-wifi"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- featured services -->
+    <h2 class="section-title"><span>next‑gen</span> services</h2>
+    <div class="services">
+        <div class="card" style="--i:1;">
+            <i class="fas fa-tachometer-alt"></i>
+            <h3>5.5G</h3>
+            <p>10 Gbps peak · 2 ms latency — for gamers & creators.</p>
+        </div>
+        <div class="card" style="--i:2;">
+            <i class="fas fa-globe"></i>
+            <h3>satellite link</h3>
+            <p>Direct‑to‑cell coverage in remote areas, no dead zones.</p>
+        </div>
+        <div class="card" style="--i:3;">
+            <i class="fas fa-shield-alt"></i>
+            <h3>quantum secure</h3>
+            <p>Post‑quantum encryption for your privacy.</p>
+        </div>
+        <div class="card" style="--i:4;">
+            <i class="fas fa-robot"></i>
+            <h3>AI concierge</h3>
+            <p>Personalized data rollover & smart alerts.</p>
+        </div>
+    </div>
+
+    <!-- trending meter banner -->
+    <div class="trending-banner">
+        <div class="meter-text">
+            <h2><i class="fas fa-chart-line"></i> currently #1 trending</h2>
+            <p>network speed in asia · based on 1.2M+ real user tests</p>
+            <div class="meter-bar">
+                <div class="meter-fill"></div>
+            </div>
+        </div>
+        <button class="btn-large"><i class="fas fa-crown"></i> join the wave</button>
+    </div>
+
+    <!-- data plans -->
+    <h2 class="section-title"><span>flexible</span> plans</h2>
+    <div class="plans">
+        <div class="plan-card">
+            <h4>basic</h4>
+            <div class="price">₹299</div>
+            <p>/month · 5G ready</p>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> 50GB ultra fast data</li>
+                <li><i class="fas fa-check-circle"></i> 300 mins national</li>
+                <li><i class="fas fa-check-circle"></i> basic AI assistance</li>
+            </ul>
+            <button class="btn-plan">select plan</button>
+        </div>
+        <div class="plan-card popular">
+            <div class="tag">TRENDING</div>
+            <h4>pro</h4>
+            <div class="price">₹799</div>
+            <p>/month · 5.5G included</p>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> unlimited 5.5G data (FUP 300GB)</li>
+                <li><i class="fas fa-check-circle"></i> unlimited calls + 100 ISD</li>
+                <li><i class="fas fa-check-circle"></i> AI priority & secure VPN</li>
+                <li><i class="fas fa-check-circle"></i> 1yr Netflix basic</li>
+            </ul>
+            <button class="btn-plan">select plan</button>
+        </div>
+        <div class="plan-card">
+            <h4>global</h4>
+            <div class="price">₹1499</div>
+            <p>/month · worldwide</p>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> 200GB roaming data</li>
+                <li><i class="fas fa-check-circle"></i> satellite texting</li>
+                <li><i class="fas fa-check-circle"></i> 24/7 human support</li>
+            </ul>
+            <button class="btn-plan">select plan</button>
+        </div>
+    </div>
+
+    <!-- stats counter (simple animation with JS) -->
+    <div class="stats-container">
+        <div class="stat-item">
+            <i class="fas fa-map-marked-alt"></i>
+            <div class="stat-number" id="stat1">220</div>
+            <div class="stat-label">countries covered</div>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-users"></i>
+            <div class="stat-number" id="stat2">84</div>
+            <div class="stat-label">million users</div>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-rocket"></i>
+            <div class="stat-number" id="stat3">9.4</div>
+            <div class="stat-label">avg speed (Gbps)</div>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-clock"></i>
+            <div class="stat-number" id="stat4">99.9</div>
+            <div class="stat-label">uptime %</div>
+        </div>
+    </div>
+
+    <!-- FOOTER with name @manoranjan -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>NexusWave</h3>
+                <p>Redefining telecom with transparency & speed. Made with ❤️ for the connected generation.</p>
+                <div class="social-icons">
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-x-twitter"></i>
+                    <i class="fab fa-linkedin"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>quick</h3>
+                <a href="#">coverage map</a>
+                <a href="#">eSIM activation</a>
+                <a href="#">5G roadmap</a>
+                <a href="#">offers</a>
+            </div>
+            <div class="footer-col">
+                <h3>legal</h3>
+                <a href="#">privacy (AI safeguard)</a>
+                <a href="#">terms of service</a>
+                <a href="#">tariff</a>
+            </div>
+            <div class="footer-col">
+                <h3>contact</h3>
+                <p><i class="fas fa-phone-alt"></i> 1800-114-114</p>
+                <p><i class="fas fa-envelope"></i> hello@nexuswave.telecom</p>
+                <p><i class="fas fa-map-pin"></i> Mumbai · Bangalore</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 • built by @manoranjan</span>   |   all features live • trending telecom
+        </div>
+    </footer>
+
+    <!-- simple JavaScript: counter animation, interactivity -->
+    <script>
+        (function() {
+            // Counter animation on stats (simple incrementation)
+            function animateCounter(id, target, suffix='', isFloat=false) {
+                let el = document.getElementById(id);
+                let current = 0;
+                let step = target / 70; // smooth increment
+                if (isFloat) step = target / 60;
+                let interval = setInterval(() => {
+                    if (isFloat) {
+                        current += step;
+                        if (current >= target) {
+                            el.innerText = target + suffix;
+                            clearInterval(interval);
+                        } else {
+                            el.innerText = current.toFixed(1) + suffix;
+                        }
+                    } else {
+                        current += step;
+                        if (current >= target) {
+                            el.innerText = Math.floor(target) + suffix;
+                            clearInterval(interval);
+                        } else {
+                            el.innerText = Math.floor(current) + suffix;
+                        }
+                    }
+                }, 20);
+            }
+
+            // start counters after small delay
+            window.addEventListener('load', function() {
+                animateCounter('stat1', 220, '+');
+                animateCounter('stat2', 84, 'M');
+                animateCounter('stat3', 9.4, '', true);  // float
+                animateCounter('stat4', 99.9, '%', true);
+
+                // button click demo alerts (just for fun)
+                let btns = document.querySelectorAll('.btn, .btn-plan, .btn-large');
+                btns.forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        if( e.target.classList.contains('btn-large') || e.target.closest('.btn-large') ) {
+                            alert('✨ You tapped the trending banner! Welcome to fastest network.');
+                        } else if( e.target.classList.contains('btn-plan') ) {
+                            alert('📱 Plan selected — demo flow (best price locked)');
+                        } else if( e.target.classList.contains('btn') ) {
+                            alert('🚀 Thanks for exploring NexusWave!');
+                        }
+                    });
+                });
+            });
+
+            // hover animation on footer name (extra detail)
+            const footerSpan = document.querySelector('.footer-bottom span');
+            if(footerSpan) {
+                footerSpan.addEventListener('mouseenter', () => {
+                    footerSpan.style.transition = '0.2s';
+                    footerSpan.style.backgroundColor = '#3355aa';
+                    footerSpan.style.color = '#fff';
+                });
+                footerSpan.addEventListener('mouseleave', () => {
+                    footerSpan.style.backgroundColor = 'rgba(255,255,255,0.1)';
+                    footerSpan.style.color = '#ffd966';
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
